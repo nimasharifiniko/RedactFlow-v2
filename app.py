@@ -9,6 +9,8 @@ from core.redactor import redact_text
 from core.report import generate_report
 from gateway_ui import render_gateway_ui
 from scanner_ui import render_scanner_ui
+from vision_ui import render_vision_ui
+from metadata_ui import render_metadata_ui
 from utils.theme import apply_custom_theme
 from utils.locales import t
 
@@ -71,7 +73,6 @@ def main():
         st.markdown('<div style="text-align: center;"><a href="https://github.com/nimasharifiniko" target="_blank" class="profile-link">GitHub</a> | <a href="https://www.linkedin.com/in/nima-sharifiniko/" target="_blank" class="profile-link">LinkedIn</a></div>', unsafe_allow_html=True)
         st.divider()
 
-        # Language and Theme Toggle Buttons
         col1, col2 = st.columns(2)
         with col1:
             if st.button("🇬🇧 EN" if st.session_state["lang"] == "fa" else "🇮🇷 FA", use_container_width=True):
@@ -86,6 +87,8 @@ def main():
 
         pages = {
             "doc": t("nav_doc"),
+            "vision": t("nav_vision"),
+            "meta": t("nav_meta"),
             "gateway": t("nav_gateway"),
             "scanner": t("nav_scanner")
         }
@@ -222,6 +225,12 @@ def main():
                         report, indent=2, ensure_ascii=False)
                     st.download_button(t("dl_report"), data=report_json,
                                        file_name=f"report_{fname}.json", mime="application/json")
+
+    elif choice == "vision":
+        render_vision_ui()
+
+    elif choice == "meta":
+        render_metadata_ui()
 
     elif choice == "gateway":
         render_gateway_ui()

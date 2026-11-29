@@ -19,6 +19,8 @@ TRANSLATIONS = {
         "names": "Names (PERSON)",
         "addresses": "Addresses",
         "nav_doc": "📄 Document Redaction",
+        "nav_vision": "👁️ Vision OCR",
+        "nav_meta": "🧹 Metadata Scrubber",
         "nav_gateway": "🔒 AI Gateway",
         "nav_scanner": "🔍 PII Scanner",
         "upload_doc": "Upload a document",
@@ -36,6 +38,25 @@ TRANSLATIONS = {
         "redacted_doc": "🔒 Redacted Document",
         "dl_redacted": "📥 Download Redacted",
         "dl_report": "📊 Download Audit Report",
+        
+        # Vision UI
+        "vis_title": "👁️ Vision OCR (Image/Scanned PDF)",
+        "vis_caption": "Extract text from images or scanned PDFs and burn out sensitive pixels securely.",
+        "vis_upload": "Upload Image or Scanned PDF",
+        "vis_btn": "🔥 Redact Image",
+        "vis_spin": "Processing image and burning pixels...",
+        "vis_success": "Image redacted successfully!",
+        "vis_dl_pdf": "📥 Download Redacted PDF",
+        "vis_dl_docx": "📥 Download Redacted DOCX",
+
+        # Metadata UI
+        "meta_title": "🧹 Metadata Scrubber",
+        "meta_caption": "Remove hidden tracking data, author names, and EXIF data from your files.",
+        "meta_upload": "Upload PDF or DOCX",
+        "meta_btn": "🧹 Clean Metadata",
+        "meta_spin": "Scrubbing hidden metadata...",
+        "meta_success": "Metadata cleaned successfully! The file is safe to share.",
+        "meta_dl": "📥 Download Clean File",
         
         # Gateway UI
         "gw_title": "🔒 AI Privacy Gateway",
@@ -84,6 +105,8 @@ TRANSLATIONS = {
         "names": "نام افراد",
         "addresses": "آدرس‌ها",
         "nav_doc": "📄 سانسور اسناد",
+        "nav_vision": "👁️ سانسور تصویر (OCR)",
+        "nav_meta": "🧹 پاک‌ساز متاداده",
         "nav_gateway": "🔒 سپر حریم خصوصی (AI)",
         "nav_scanner": "🔍 اسکنر اطلاعات حساس",
         "upload_doc": "یک سند را آپلود کنید",
@@ -101,6 +124,25 @@ TRANSLATIONS = {
         "redacted_doc": "🔒 سند پاک‌سازی شده",
         "dl_redacted": "📥 دانلود سند پاک‌سازی شده",
         "dl_report": "📊 دانلود گزارش حسابرسی",
+
+        # Vision UI
+        "vis_title": "👁️ سانسور تصویر و اسکن (Vision OCR)",
+        "vis_caption": "استخراج متن از تصاویر یا PDFهای اسکن شده و سوزاندن امن پیکسل‌های حساس.",
+        "vis_upload": "آپلود تصویر یا PDF اسکن شده",
+        "vis_btn": "🔥 سانسور تصویر",
+        "vis_spin": "در حال پردازش تصویر و سوزاندن پیکسل‌ها...",
+        "vis_success": "تصویر با موفقیت سانسور شد!",
+        "vis_dl_pdf": "📥 دانلود PDF سانسور شده",
+        "vis_dl_docx": "📥 دانلود Word سانسور شده",
+
+        # Metadata UI
+        "meta_title": "🧹 پاک‌ساز متاداده",
+        "meta_caption": "حذف داده‌های پنهان، نام نویسنده و اطلاعات EXIF از فایل‌های شما.",
+        "meta_upload": "آپلود فایل PDF یا DOCX",
+        "meta_btn": "🧹 پاک‌سازی متاداده",
+        "meta_spin": "در حال پاک‌سازی اطلاعات پنهان...",
+        "meta_success": "متاداده با موفقیت پاک شد! فایل برای اشتراک‌گذاری امن است.",
+        "meta_dl": "📥 دانلود فایل تمیز",
         
         # Gateway UI
         "gw_title": "🔒 سپر حریم خصوصی هوش مصنوعی",
