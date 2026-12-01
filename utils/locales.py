@@ -15,6 +15,7 @@ TRANSLATIONS = {
         "phones": "Phone Numbers",
         "ibans": "IBAN / Bank",
         "cards": "Credit Cards",
+        "national_ids": "National IDs",
         "ips": "IP Addresses",
         "names": "Names (PERSON)",
         "addresses": "Addresses",
@@ -38,7 +39,7 @@ TRANSLATIONS = {
         "redacted_doc": "🔒 Redacted Document",
         "dl_redacted": "📥 Download Redacted",
         "dl_report": "📊 Download Audit Report",
-        
+
         # Vision UI
         "vis_title": "👁️ Vision OCR (Image/Scanned PDF)",
         "vis_caption": "Extract text from images or scanned PDFs and burn out sensitive pixels securely.",
@@ -57,7 +58,7 @@ TRANSLATIONS = {
         "meta_spin": "Scrubbing hidden metadata...",
         "meta_success": "Metadata cleaned successfully! The file is safe to share.",
         "meta_dl": "📥 Download Clean File",
-        
+
         # Gateway UI
         "gw_title": "🔒 AI Privacy Gateway",
         "gw_caption": "Send prompts to cloud LLMs without exposing sensitive data. PII is masked locally and restored securely.",
@@ -101,6 +102,7 @@ TRANSLATIONS = {
         "phones": "شماره تلفن‌ها",
         "ibans": "شبا / بانک",
         "cards": "کارت‌های بانکی",
+        "national_ids": "کد ملی",
         "ips": "آدرس‌های شبکه (IP)",
         "names": "نام افراد",
         "addresses": "آدرس‌ها",
@@ -143,7 +145,7 @@ TRANSLATIONS = {
         "meta_spin": "در حال پاک‌سازی اطلاعات پنهان...",
         "meta_success": "متاداده با موفقیت پاک شد! فایل برای اشتراک‌گذاری امن است.",
         "meta_dl": "📥 دانلود فایل تمیز",
-        
+
         # Gateway UI
         "gw_title": "🔒 سپر حریم خصوصی هوش مصنوعی",
         "gw_caption": "پرامپت‌ها را بدون افشای داده‌های حساس به هوش مصنوعی ابری بفرستید. اطلاعات حساس به صورت محلی پنهان و سپس بازگردانی می‌شوند.",
@@ -174,6 +176,7 @@ TRANSLATIONS = {
         "sc_details": "📂 نتایج دقیق"
     }
 }
+
 
 def t(key: str) -> str:
     lang = st.session_state.get("lang", "en")

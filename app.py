@@ -47,7 +47,7 @@ st.markdown("""
 TYPE_COLORS = {
     "PERSON": "#FFB3B3", "EMAIL": "#A7F3D0", "PHONE": "#BAE6FD",
     "IBAN": "#D9F99D", "CREDIT_CARD": "#FEF08A", "IP_ADDRESS": "#E9D5FF",
-    "ADDRESS": "#FED7AA",
+    "ADDRESS": "#FED7AA", "NATIONAL_ID": "#FDE047"
 }
 
 
@@ -114,6 +114,8 @@ def main():
             active_types.add("IBAN")
         if st.checkbox(t("cards"), value=True):
             active_types.add("CREDIT_CARD")
+        if st.checkbox(t("national_ids"), value=True):
+            active_types.add("NATIONAL_ID")
         if st.checkbox(t("ips"), value=True):
             active_types.add("IP_ADDRESS")
 
@@ -133,6 +135,11 @@ def main():
             t("upload_doc"), type=["txt", "pdf", "docx"])
 
         if uploaded_file is not None:
+
+            if st.session_state.get("filename") != uploaded_file.name:
+                if "raw_findings" in st.session_state:
+                    del st.session_state["raw_findings"]
+
             temp_dir = "temp_uploads"
             os.makedirs(temp_dir, exist_ok=True)
             temp_path = os.path.join(temp_dir, uploaded_file.name)
@@ -143,9 +150,8 @@ def main():
                 with st.spinner(t("analyzing")):
                     start_time = time.time()
                     text = extract_text(temp_path)
+
                     raw_findings = scan_document(text, use_llm=use_llm)
-                    raw_findings = [
-                        f for f in raw_findings if f["type"] in active_types]
                     processing_time = time.time() - start_time
 
                     st.session_state["original_text"] = text
@@ -154,9 +160,12 @@ def main():
                     st.session_state["filename"] = uploaded_file.name
 
             if "raw_findings" in st.session_state:
-                raw_findings = st.session_state["raw_findings"]
+                all_findings = st.session_state["raw_findings"]
                 original_text = st.session_state["original_text"]
                 processing_time = st.session_state["processing_time"]
+
+                raw_findings = [
+                    f for f in all_findings if f["type"] in active_types]
 
                 st.divider()
 
@@ -227,7 +236,7 @@ def main():
                                        file_name=f"report_{fname}.json", mime="application/json")
 
     elif choice == "vision":
-        render_vision_ui()
+        render_vision_ui(active_types, use_llm)
 
     elif choice == "meta":
         render_metadata_ui()

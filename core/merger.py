@@ -22,7 +22,7 @@ def resolve_overlap(item1, item2):
     elif p2 > p1:
         return item2
     else:
-        # اگر اعتبار برابر بود، موردی که طول بیشتری داره رو نگه می‌داریم
+
         len1 = item1["end"] - item1["start"]
         len2 = item2["end"] - item2["start"]
         return item1 if len1 >= len2 else item2
@@ -51,9 +51,9 @@ def merge_detections(regex_items, llm_items):
 
 def scan_document(text, use_llm=True):
     regex_findings = detect_structured_pii(text)
-
+    
     if not use_llm:
-        return regex_findings
-
+        return merge_detections(regex_findings, [])
+        
     llm_findings = detect_llm_pii(text)
     return merge_detections(regex_findings, llm_findings)
